@@ -1,0 +1,64 @@
+﻿/*
+  WeRead QQ - Specific CSS Selectors for Background Transparency
+  This file documents the key DOM elements that need transparency injection.
+  
+  WeRead uses a Vue-based SPA (Single Page Application).
+  The main reading interface consists of:
+  - #app (root)
+  - .readerContainer or .reader-container (main wrapper)
+  - Various card/panel components with semi-transparent or solid backgrounds
+  
+  Key selectors to target:
+*/
+html, body, #app {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Main reader wrapper */
+.readerContainer,
+div[class*="readerContainer"],
+div[class*="reader-container"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Book shelf / library views */
+.shelfContainer,
+div[class*="shelfContainer"],
+div[class*="bookshelf"] {
+  background: transparent !important;
+}
+
+/* Cards in the library */
+.bookCard,
+div[class*="bookCard"],
+div[class*="book-card"] {
+  background-color: rgba(255,255,255,0.03) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Top navigation bar */
+.topBar,
+div[class*="topBar"],
+header[class*="top"] {
+  background: transparent !important;
+  background-color: rgba(0,0,0,0.05) !important;
+}
+
+/* Reading area content - keep slightly visible for readability */
+.readerContent,
+div[class*="readerContent"],
+.chapter-content,
+div[class*="chapter"] {
+  background: transparent !important;
+}
+
+/* Buttons and controls - keep visible */
+button, a.btn, [role="button"] {
+  background-color: rgba(255,255,255,0.08) !important;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15) !important; }

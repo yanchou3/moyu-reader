@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>摸鱼阅读</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ====== Top Bar ====== -->
+  <div id="top-bar">
+    <span class="top-title">摸鱼阅读</span>
+    <div class="top-spacer"></div>
+
+    <button id="btn-ontop" class="top-btn active" title="置顶">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 17v5"/>
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+      </svg>
+    </button>
+
+    <button id="btn-hide" class="top-btn" title="暂时隐藏到后台">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+
+    <button id="btn-settings" class="top-btn" title="设置">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+
+    <button id="btn-exit" class="top-btn top-btn-danger" title="退出软件进程">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ====== Main Content ====== -->
+  <div id="main-content">
+    <webview id="reader" src="https://weread.qq.com/" allowtransparency="true"></webview>
+  </div>
+
+  <!-- ====== Settings Panel ====== -->
+  <div id="settings-overlay" class="hidden">
+    <div id="settings-panel">
+      <div class="settings-header">
+        <span>设置</span>
+        <button id="btn-close-settings" class="top-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="settings-body">
+        <!-- Opacity sliders -->
+        <div class="setting-section-label">透明度</div>
+        <div class="setting-row">
+          <label>窗口透明度</label>
+          <div class="setting-slider">
+            <input type="range" id="win-opacity" min="0.1" max="1" step="0.01" value="0.85">
+            <span class="val" id="win-opacity-val">85%</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>文本透明度</label>
+          <div class="setting-slider">
+            <input type="range" id="text-opacity" min="0.2" max="1" step="0.01" value="1">
+            <span class="val" id="text-opacity-val">100%</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>设置页透明度</label>
+          <div class="setting-slider">
+            <input type="range" id="settings-opacity" min="0.3" max="1" step="0.01" value="0.94">
+            <span class="val" id="settings-opacity-val">94%</span>
+          </div>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <label>鼠标移出隐藏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-mousehide" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <!-- Config Profiles -->
+        <div class="setting-section-label">配置管理</div>
+        <div class="setting-row" style="gap:6px">
+          <label>当前配置</label>
+          <span id="current-profile-name" class="profile-name">默认</span>
+        </div>
+        <div class="setting-row" style="gap:6px">
+          <input type="text" id="new-profile-input" class="profile-input" placeholder="输入新配置名称" maxlength="20">
+          <button id="btn-save-profile" class="profile-btn">保存</button>
+        </div>
+        <div id="profile-list" class="profile-list">
+          <!-- dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "moyu-reader",
+  "version": "1.0.0",
+  "description": "摸鱼阅读 - 透明阅读器，支持微信读书网页版",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

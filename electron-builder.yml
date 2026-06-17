@@ -1,0 +1,26 @@
+﻿appId: com.moyuread.reader
+productName: 摸鱼阅读
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - renderer/**/*
+  - inject/**/*
+  - assets/**/*
+  - package.json
+  - node_modules/**
+win:
+  icon: assets/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 摸鱼阅读
+portable:
+  artifactName: 摸鱼阅读-${version}-portable.exe
