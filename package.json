@@ -1,6 +1,6 @@
 {
   "name": "moyu-reader",
-  "version": "1.0.0",
+  "version": "0.0.2",
   "description": "摸鱼阅读 - 透明阅读器，支持微信读书网页版",
   "main": "main.js",
   "scripts": {

@@ -5,10 +5,10 @@ const fs = require("fs");
 // ---------- Store ----------
 let storePath;
 const DEFAULTS = {
-  windowOpacity: 0.85, textOpacity: 1, settingsOpacity: 0.94,
+  windowOpacity: 0.85, settingsOpacity: 0.94,
   mouseHideEnabled: true, alwaysOnTop: true, windowBounds: null,
   currentProfile: "默认",
-  profiles: { "默认": { windowOpacity: 0.85, textOpacity: 1, settingsOpacity: 0.94, windowBounds: null } }
+  profiles: { "默认": { windowOpacity: 0.85, settingsOpacity: 0.94, windowBounds: null } }
 };
 
 function loadStore() {
