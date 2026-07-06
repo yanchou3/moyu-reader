@@ -1,0 +1,232 @@
+/* ===================================================================
+   微信读书透明化摸鱼 CSS
+   适用：weread.qq.com/web/reader/*（阅读页）
+   兼容：翻页模式（双栏）+ 滚动模式（单栏）
+   原理：背景层/图片层透明，Canvas/文字层保留不透明，
+         UI 元素默认极淡（摸鱼隐蔽），hover 时恢复可见（可操作）
+   =================================================================== */
+
+/* ========== 0. 根元素与各级容器背景透明 ========== */
+html,
+body {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 微信读书各级容器背景透明（白色主题 + 暗色主题 + 通用） */
+.wr_whiteTheme .app,
+.wr_whiteTheme .app_content,
+.wr_whiteTheme .readerContent .app_content,
+.wr_whiteTheme .readerChapterContent,
+.wr_whiteTheme .readerChapterContent_container,
+.wr_whiteTheme .readerTopBar,
+.wr_whiteTheme .navBar,
+.wr_whiteTheme .navBar_home,
+.wr_whiteTheme .readerBottomBar,
+.wr_whiteTheme .readerBottomSettingPanel,
+.app,
+.app_content,
+.readerContent .app_content,
+.readerChapterContent,
+.readerChapterContent_container,
+.readerTopBar,
+.navBar,
+.navBar_home,
+.readerBottomBar,
+.readerBottomSettingPanel {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 双栏（翻页模式）容器背景透明 */
+.wr_horizontalReader,
+.wr_horizontalReader .readerChapterContent,
+.wr_horizontalReader .readerChapterContent_container,
+.wr_horizontalReader_app_content {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ========== 1. 纯背景层 & 图片层 → 完全透明 ========== */
+/* 这些是装饰性背景色层和图片层，摸鱼时隐藏 */
+.wr_readerBackground_opacity,
+.wr_readerImage_opacity,
+img.wr_readerImage_opacity {
+  background: transparent !important;
+  background-color: transparent !important;
+  opacity: 0 !important;
+}
+
+/* 书封装饰渐变层 */
+.wr_bookCover_decor.wr_bookCover_gradientDecor {
+  background-image: none !important;
+}
+
+/* ========== 2. Canvas / 文字渲染层 → 保留不透明 ========== */
+/* 关键：renderTargetContainer / renderTargetContent / wr_canvasContainer
+   包含正文文字（Canvas 渲染或 DOM 文本），必须保持 opacity:1，
+   只把背景设为透明 */
+.wr_canvasContainer,
+.renderTargetContainer,
+.renderTargetContent {
+  background: transparent !important;
+  background-color: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* ========== 3. 正文文字保持不透明 ========== */
+.readerChapterContent,
+.readerChapterContent *,
+.renderTargetContainer *,
+.renderTargetContent *,
+.wr_canvasContainer * {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 正文文字颜色（白色主题下用深色文字，在透明背景上可见） */
+.readerChapterContent,
+.wr_whiteTheme .readerChapterContent {
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+}
+
+/* 暗色主题下用浅色文字 */
+.wr_darkTheme .readerChapterContent,
+.wr_blackTheme .readerChapterContent,
+.wr_sepiaTheme .readerChapterContent {
+  color: #e0e0e0 !important;
+  -webkit-text-fill-color: #e0e0e0 !important;
+}
+
+/* ========== 4. UI 元素 → 默认极淡，hover 恢复 ========== */
+/* 摸鱼隐蔽：UI 默认几乎看不见；鼠标移上去时变清晰可操作 */
+
+/* 右侧浮动工具栏（字体、目录、设置等） */
+.readerControls {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.08 !important;
+  transition: opacity 0.2s ease !important;
+}
+.readerControls:hover {
+  opacity: 0.85 !important;
+}
+
+/* 工具栏内单个按钮 */
+.readerControls_item,
+.readerControls_fontSize {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 顶部导航栏（书名、进度） */
+.readerTopBar {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.08 !important;
+  transition: opacity 0.2s ease !important;
+}
+.readerTopBar:hover {
+  opacity: 0.85 !important;
+}
+
+/* 底部翻页栏 */
+.readerFooter {
+  background: transparent !important;
+  background-color: transparent !important;
+  opacity: 0.12 !important;
+  transition: opacity 0.2s ease !important;
+}
+.readerFooter:hover {
+  opacity: 0.85 !important;
+}
+
+/* 翻页按钮、页码 */
+.readerFooter_button,
+.readerFooter_pageNum,
+.readerFooter_pageTotal,
+.renderTargetPageInfo {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 翻页动画层背景透明 */
+.renderTarget_pager {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ========== 5. 纯装饰/干扰元素 → 完全隐藏 ========== */
+/* 下载 APP 横幅、搜索框装饰等无用元素直接隐藏 */
+.shelf_download_app,
+.download_app,
+.readerTopBar_right,
+.wr_bookCover_decor.wr_bookCover_gradientDecor {
+  display: none !important;
+}
+
+/* ========== 6. 布局调整：正文区域最大化 ========== */
+/* 隐藏 UI 后让正文占满窗口 */
+.app_content,
+body:has(.readerControls[is-horizontal="true"]) .readerChapterContent,
+body:has(.readerControls[is-horizontal="true"]) .readerChapterContent_container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 滚动模式正文区最大化 */
+body:has(.readerControls:not([is-horizontal="true"])) .app_content {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* 顶部导航栏高度压缩（隐藏后不留空白） */
+.readerTopBar {
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.readerTopBar:hover {
+  height: 50px !important;
+}
+
+/* ========== 7. 滚动条透明 ========== */
+body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+body::-webkit-scrollbar-thumb {
+  background: transparent !important;
+}
+body::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* ========== 8. 通用兜底：清除非正文区域的背景图和阴影 ==========
+   注意：不使用全局 * 选择器，避免误清除正文中的插图、图表、公式图片 */
+.app,
+.app_content,
+.readerTopBar,
+.readerBottomBar,
+.readerBottomSettingPanel,
+.navBar,
+.navBar_home,
+.readerControls,
+.readerControls_item,
+.readerControls_fontSize,
+.readerFooter,
+.renderTarget_pager,
+.readerChapterContent_container {
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
